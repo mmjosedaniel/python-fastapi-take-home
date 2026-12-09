@@ -8,6 +8,7 @@ from psycopg.rows import DictRow
 from pydantic import BaseModel
 
 from app.db import create_pool, get_conn
+from app.records import router as records_router
 
 
 @asynccontextmanager
@@ -18,6 +19,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Coffee Health API", lifespan=lifespan)
+app.include_router(records_router)
 
 Conn = Annotated[Connection[DictRow], Depends(get_conn)]
 
@@ -43,6 +45,3 @@ def list_notes(conn: Conn) -> list[Note]:
     """Example endpoint backed by the sample `notes` table. Keep, replace or remove it."""
     rows = conn.execute("select id, title from notes order by id").fetchall()
     return [Note.model_validate(row) for row in rows]
-
-
-# TODO (Part 2): add the endpoint(s) that serve the coffee health records.
