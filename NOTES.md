@@ -27,3 +27,7 @@ I chose to report mistakes in filter names. For example, if someone sends `contr
 I return one page at a time, sorted by person ID. To get the next page, the client keeps the same filters and sends the `next_after_id` value back as `after_id`. This lets PostgreSQL start after the last ID on the previous page. I read one extra matching row to check whether there is another page.
 
 The primary key helps PostgreSQL find records in ID order. The `(country, person_id)` index helps it do the same for one country. I kept the number of indexes small because each one takes space and adds work when loading data. Searches using other filters may need to check more rows. Each API process shares a pool of up to 10 database connections across requests.
+
+## Testing
+
+I used the same agent workflow for testing. One agent wrote and ran the tests while building the loader and API, and another agent reviewed them.
