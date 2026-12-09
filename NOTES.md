@@ -31,3 +31,7 @@ The primary key helps PostgreSQL find records in ID order. The `(country, person
 ## Testing
 
 I used the same agent workflow for testing. One agent wrote and ran the tests while building the loader and API, and another agent reviewed them.
+
+## Scalability
+
+I designed the loader and API to work with larger amounts of data. The loader reads the CSV one row at a time and saves valid rows in batches, so the whole file never needs to fit in memory. It keeps the first valid row for each ID and skips later copies without keeping a list of every ID. The API returns one page at a time and uses the last ID to find the next page, so PostgreSQL can continue where it left off even as the table grows.
