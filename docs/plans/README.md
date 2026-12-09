@@ -4,7 +4,7 @@ Find accepted implementations in the [completed plan archive](completed/README.m
 
 ## Active plans
 
-- [EXP-0003 — Coffee health records API](EXP-0003-coffee-health-api.md) — Approved for implementation.
+There are currently no active plans.
 
 ## Archiving a plan
 
