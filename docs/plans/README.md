@@ -4,7 +4,7 @@ Find accepted implementations in the [completed plan archive](completed/README.m
 
 ## Active plans
 
-There are currently no active plans.
+- [EXP-0002 — Coffee health CSV loader](EXP-0002-coffee-health-loader.md) — Active for design review. Implementation pending.
 
 ## Archiving a plan
 
