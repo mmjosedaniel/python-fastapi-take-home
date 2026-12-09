@@ -4,9 +4,7 @@ Find accepted implementations in the [completed plan archive](completed/README.m
 
 ## Active plans
 
-| Plan | Status |
-| --- | --- |
-| [EXP-0001 — Coffee health schema](EXP-0001-coffee-health-schema.md) | Design accepted. Implementation pending. |
+There are currently no active plans.
 
 ## Archiving a plan
 
